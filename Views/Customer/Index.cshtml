@@ -1,0 +1,313 @@
+﻿
+@model project.Models.CustomerDashboardViewModel
+@using System.Linq
+
+@{
+    ViewData["Title"] = "پنل مشتری | نوا";
+    Layout = null;
+
+    int pendingOrders = Model.Orders.Count(o => o.Status == "Pending");
+}
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>پنل مشتری | نوا</title>
+
+    <link rel="stylesheet" href="@Url.Content("~/shop/css/styles.css")">
+    <link rel="stylesheet" href="@Url.Content("~/shop/css/customer.css")">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark">ن</span>نوا
+            </a>
+
+            <nav class="nav">
+                <a asp-controller="Home" asp-action="Index">خانه</a>
+                <a asp-controller="Shop" asp-action="Index">فروشگاه</a>
+                <a class="active" asp-controller="Customer" asp-action="Index">پنل مشتری</a>
+            </nav>
+
+            <div class="header-actions">
+                <a class="icon-btn" asp-controller="Cart" asp-action="Index">
+                    <svg class="svg-icon">
+                        <use href="@Url.Content("~/admin/assets/icons.svg")#cart"></use>
+                    </svg>
+                    <b class="badge">سبد خرید</b>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="customer-page">
+        <div class="container customer-layout">
+
+            <!-- Sidebar -->
+            <aside class="customer-sidebar">
+
+                <div class="customer-user">
+
+                    <div class="customer-avatar">
+                        @(string.IsNullOrWhiteSpace(Model.User.FullName)
+                            ? "ن"
+                            : Model.User.FullName.Substring(0, 1))
+                    </div>
+
+                    <div>
+                        <strong>@Model.User.FullName</strong>
+                        <span>عضو نوا</span>
+                    </div>
+
+                </div>
+
+                <nav class="customer-nav">
+
+                    <a class="active" href="#overview">
+                        <b>⌂</b> نمای کلی
+                    </a>
+
+                    <a href="#orders">
+                        <b>▣</b> سفارش‌های من
+                    </a>
+
+                    <a href="#favorites">
+                        <b>♡</b> علاقه‌مندی‌ها
+                    </a>
+
+                    <a href="#profile">
+                        <b>◉</b> اطلاعات حساب
+                    </a>
+
+                    <form asp-controller="Account"
+                          asp-action="Logout"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit" class="customer-logout">
+                            <b>↪</b> خروج از حساب
+                        </button>
+
+                    </form>
+
+                </nav>
+
+            </aside>
+
+            <!-- Main Content -->
+            <section class="customer-content" id="overview">
+
+                <div class="customer-heading">
+
+                    <div>
+                        <h1>
+                            سلام @Model.User.FullName، خوش آمدی 👋
+                        </h1>
+
+                        <p>
+                            اینجا می‌توانی سفارش‌ها و اطلاعات حسابت را مدیریت کنی.
+                        </p>
+                    </div>
+
+                    <span class="customer-date">
+                        پنل کاربری نوا
+                    </span>
+
+                </div>
+
+                <!-- Statistics -->
+                <div class="customer-stats">
+
+                    <div class="customer-stat">
+                        <i>▣</i>
+                        <div>
+                            <span>کل سفارش‌ها</span>
+                            <strong>@Model.Orders.Count</strong>
+                        </div>
+                    </div>
+
+                    <div class="customer-stat">
+                        <i>♧</i>
+                        <div>
+                            <span>در انتظار بررسی</span>
+                            <strong>@pendingOrders</strong>
+                        </div>
+                    </div>
+
+                    <div class="customer-stat">
+                        <i>♡</i>
+                        <div>
+                            <span>علاقه‌مندی‌ها</span>
+                            <strong>۰</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Orders -->
+                <section class="customer-card" id="orders">
+
+                    <div class="customer-card-head">
+                        <h2>آخرین سفارش‌ها</h2>
+                    </div>
+
+                    @if (Model.Orders.Any())
+                    {
+                        foreach (var order in Model.Orders)
+                        {
+                            <a asp-controller="Customer"
+                               asp-action="OrderDetails"
+                               asp-route-id="@order.Id"
+                               class="btn btn-secondary">
+                                مشاهده جزئیات
+                            </a>
+                            <div class="customer-order-item"
+                                 style="padding:18px 0;border-bottom:1px solid #eee">
+
+                                <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+
+                                    <strong>
+                                        سفارش شماره #@order.Id
+                                    </strong>
+
+                                    <span>
+                                        @if (order.Status == "Pending")
+                                        {
+                                            <text>در انتظار بررسی</text>
+                                        }
+                                        else if (order.Status == "Processing")
+                                        {
+                                            <text>در حال آماده‌سازی</text>
+                                        }
+                                        else if (order.Status == "Shipped")
+                                        {
+                                            <text>ارسال شده</text>
+                                        }
+                                        else if (order.Status == "Delivered")
+                                        {
+                                            <text>تحویل داده شده</text>
+                                        }
+                                        else
+                                        {
+                                            @order.Status
+                                        }
+                                    </span>
+
+                                </div>
+
+                                <p>
+                                    تاریخ ثبت:
+                                    @order.CreatedAt.ToLocalTime().ToString("yyyy/MM/dd")
+                                </p>
+
+                                <p>
+                                    مبلغ سفارش:
+                                    <strong>
+                                        @order.TotalPrice.ToString("N0") تومان
+                                    </strong>
+                                </p>
+
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="customer-empty">
+
+                            <p>هنوز سفارشی ثبت نکرده‌اید.</p>
+
+                            <a asp-controller="Shop" asp-action="Index">
+                                مشاهده محصولات فروشگاه
+                            </a>
+
+                        </div>
+                    }
+
+                </section>
+
+                <!-- Bottom Sections -->
+                <div class="customer-bottom">
+
+                    <!-- Shipping -->
+                    <section class="customer-card">
+
+                        <div class="customer-card-head">
+                            <h2>سفارش در حال ارسال</h2>
+                        </div>
+
+                        @if (Model.Orders.Any(o => o.Status == "Shipped"))
+                        {
+                            foreach (var order in Model.Orders.Where(o => o.Status == "Shipped"))
+                            {
+                                <p>
+                                    سفارش شماره #@order.Id در حال ارسال است.
+                                </p>
+                            }
+                        }
+                        else
+                        {
+                            <div class="customer-empty">
+                                <p>در حال حاضر سفارش در حال ارسالی ندارید.</p>
+                            </div>
+                        }
+
+                    </section>
+
+                    <!-- Favorites -->
+                    <section class="customer-card" id="favorites">
+
+                        <div class="customer-card-head">
+                            <h2>علاقه‌مندی‌ها</h2>
+                        </div>
+
+                        <div class="customer-empty">
+                            <p>هنوز محصولی به علاقه‌مندی‌ها اضافه نکرده‌اید.</p>
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <!-- Account Information -->
+                <section class="customer-card" id="profile">
+
+                    <div class="customer-card-head">
+                        <h2>اطلاعات حساب</h2>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <label class="field">
+                            <span>نام و نام خانوادگی</span>
+                            <input value="@Model.User.FullName" readonly>
+                        </label>
+
+                        <label class="field">
+                            <span>شماره موبایل</span>
+                            <input value="@Model.User.PhoneNumber" readonly>
+                        </label>
+
+                        <label class="field">
+                            <span>ایمیل</span>
+                            <input value="@Model.User.Email" readonly>
+                        </label>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </div>
+    </main>
+
+</body>
+</html>

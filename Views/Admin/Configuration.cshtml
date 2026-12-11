@@ -1,0 +1,3 @@
+@model project.Models.AdminConfigurationViewModel
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewBag.AdminPage = "settings-config"; ViewData["Title"] = "پیکربندی سیستم"; }
+<div class="card"><h2>وضعیت پیکربندی</h2><p>محیط اجرا: @Model.Environment</p><p>نسخه برنامه: ASP.NET Core 3.0</p><p>اطلاعات اتصال دیتابیس و رمزها عمداً در پنل نمایش داده نمی‌شوند.</p><p>توجه: .NET Core 3.0 خارج از پشتیبانی امنیتی است و پیش از انتشار عمومی باید ارتقا داده شود.</p></div>

@@ -1,0 +1,143 @@
+﻿
+@model project.Models.Order
+
+@{
+    Layout = null;
+    ViewData["Title"] = "ثبت موفق سفارش | نوا";
+}
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="@Url.Content("~/shop/css/styles.css")">
+
+    <style>
+
+        .success-container {
+            max-width: 650px;
+            margin: 70px auto;
+            padding: 25px;
+        }
+
+        .success-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 35px;
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #dcfce7;
+            color: #16a34a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+        }
+
+        .success-details {
+            text-align: right;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 10px;
+        }
+
+        .success-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+            .success-row:last-child {
+                border-bottom: none;
+            }
+
+        .success-actions {
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a class="brand" asp-controller="Shop" asp-action="Index">
+                <span class="brand-mark">ن</span>نوا
+            </a>
+        </div>
+    </header>
+
+    <main class="success-container">
+
+        <div class="success-card">
+
+            <div class="success-icon">✓</div>
+
+            <h1>سفارش شما با موفقیت ثبت شد!</h1>
+
+            <p class="muted">
+                از خرید شما متشکریم. سفارش شما در سیستم ثبت شده است.
+            </p>
+
+            <div class="success-details">
+
+                <div class="success-row">
+                    <span>شماره سفارش</span>
+                    <strong>@Model.Id</strong>
+                </div>
+
+                <div class="success-row">
+                    <span>نام گیرنده</span>
+                    <strong>@Model.FullName</strong>
+                </div>
+
+                <div class="success-row">
+                    <span>شماره تماس</span>
+                    <strong>@Model.PhoneNumber</strong>
+                </div>
+
+                <div class="success-row">
+                    <span>شهر</span>
+                    <strong>@Model.City</strong>
+                </div>
+
+                <div class="success-row">
+                    <span>مبلغ سفارش</span>
+                    <strong>@Model.TotalPrice.ToString("N0") تومان</strong>
+                </div>
+
+                <div class="success-row">
+                    <span>وضعیت سفارش</span>
+                    <strong>در انتظار بررسی</strong>
+                </div>
+
+            </div>
+
+            <div class="success-actions">
+                <a class="btn btn-primary"
+                   asp-controller="Shop"
+                   asp-action="Index">
+                    بازگشت به فروشگاه
+                </a>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

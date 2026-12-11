@@ -1,0 +1,382 @@
+﻿
+@model IEnumerable<project.Models.Product>
+
+@{
+    Layout = null;
+    ViewData["Title"] = "گوشی‌ها | نوا موبایل";
+}
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/shop/css/styles.css">
+    <link rel="stylesheet" href="~/shop/css/products.css">
+    <link rel="stylesheet" href="~/shop/css/products-simple.css">
+</head>
+
+<body class="catalog-page">
+
+    <div class="topbar">
+        <div class="container topbar-inner">
+            <span>ارسال رایگان برای سفارش‌های بالای ۲ میلیون تومان</span>
+            <span>پشتیبانی هر روز، ۹ تا ۲۱</span>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container header-inner">
+
+            <a class="brand" asp-controller="Shop" asp-action="Index">
+                <span class="brand-mark">ن</span>
+                نوا موبایل
+            </a>
+
+            <nav class="nav">
+                <a asp-controller="Home" asp-action="Index">خانه</a>
+                <a class="active" asp-controller="Shop" asp-action="Index">گوشی‌ها</a>
+            </nav>
+
+            <div class="header-actions">
+                <a class="icon-btn" asp-controller="Account" asp-action="Login">
+                    حساب کاربری
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <section class="catalog-hero">
+        <div class="container">
+
+            <div class="breadcrumb">
+                خانه <span>/</span> گوشی‌ها
+            </div>
+
+            <div class="catalog-hero-grid">
+                <div>
+                    <span class="eyebrow">فروشگاه نوا</span>
+                    <h1>گوشی موبایل</h1>
+                    <p>مدل‌های جدید با ضمانت اصالت و قیمت شفاف.</p>
+                </div>
+            </div>
+
+            <div class="catalog-search" id="product-search">
+                <input type="search"
+                       id="searchInput"
+                       placeholder="جستجو بین محصولات..."
+                       aria-label="جستجوی گوشی">
+
+                <button type="button" id="clearSearch">
+                    پاک کردن
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <main class="section catalog-section">
+
+        <div class="container">
+
+            <div class="catalog-heading">
+                <div>
+                    <span class="section-kicker">فروشگاه نوا</span>
+                    <h2>برای انتخاب آماده‌ای؟</h2>
+                </div>
+
+                <p class="muted">
+                    مدل‌ها را مقایسه کن و با خیال راحت سفارش بده.
+                </p>
+            </div>
+
+            <div class="shop-layout">
+
+                <aside class="filters">
+
+                    <div class="filter-heading">
+                        <h3>فیلترها</h3>
+                        <button type="button" id="clearFilters">
+                            پاک کردن همه
+                        </button>
+                    </div>
+
+                    <div class="filter-block">
+                        <h4>برند</h4>
+
+                        <div id="brandFilters">
+                            @foreach (var brand in Model
+                               .Where(p => !string.IsNullOrEmpty(p.Brand))
+                               .Select(p => p.Brand)
+                               .Distinct())
+                            {
+                                <label>
+                                    <input type="checkbox"
+                                           class="brand-filter"
+                                           value="@brand.ToLower()">
+                                    @brand
+                                </label>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="filter-block">
+                        <h4>محدوده قیمت</h4>
+
+                        <label>
+                            <input type="checkbox" class="price-filter" value="under-40">
+                            زیر ۴۰ میلیون
+                        </label>
+
+                        <label>
+                            <input type="checkbox" class="price-filter" value="40-60">
+                            ۴۰ تا ۶۰ میلیون
+                        </label>
+
+                        <label>
+                            <input type="checkbox" class="price-filter" value="over-60">
+                            بالای ۶۰ میلیون
+                        </label>
+                    </div>
+
+                </aside>
+
+                <section class="catalog-results">
+
+                    <div class="shop-toolbar">
+
+                        <span class="result-count">
+                            <b id="resultCount">@Model.Count()</b>
+                            گوشی پیدا شد
+                        </span>
+
+                        <label class="sort-label">
+                            مرتب‌سازی
+
+                            <select id="sortProducts">
+                                <option value="recommended">پیشنهادی</option>
+                                <option value="cheap">ارزان‌ترین</option>
+                                <option value="expensive">گران‌ترین</option>
+                            </select>
+                        </label>
+
+                    </div>
+
+                    <div class="product-grid" id="productGrid">
+
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var product in Model)
+                            {
+                                <article class="simple-product-card shop-product-card"
+                                         data-name="@product.Name"
+                                         data-brand="@(product.Brand ?? "")"
+                                         data-price="@product.Price"
+                                         data-id="@product.Id">
+
+                                    <a class="simple-product-image"
+                                       asp-controller="Shop"
+                                       asp-action="Details"
+                                       asp-route-id="@product.Id">
+
+                                        @if (!string.IsNullOrEmpty(product.ImageName))
+                                        {
+                                            <img src="~/uploads/products/@product.ImageName"
+                                                 alt="@product.Name">
+                                        }
+                                        else
+                                        {
+                                            <div class="no-product-image">
+                                                تصویر محصول موجود نیست
+                                            </div>
+                                        }
+
+                                    </a>
+
+                                    <div class="simple-product-info">
+
+                                        <small>@product.Brand</small>
+
+                                        <h3>
+                                            <a asp-controller="Shop"
+                                               asp-action="Details"
+                                               asp-route-id="@product.Id">
+                                                @product.Name
+                                            </a>
+                                        </h3>
+
+                                        <p>@product.ShortDescription</p>
+
+                                        <strong>
+                                            @product.Price.ToString("N0") تومان
+                                        </strong>
+
+                                        @if (product.Stock > 0)
+                                        {
+                                            <span class="stock-status">
+                                                موجود در انبار
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="stock-status">
+                                                ناموجود
+                                            </span>
+                                        }
+
+                                    </div>
+
+                                </article>
+                            }
+                        }
+                        else
+                        {
+                            <p>در حال حاضر محصولی برای نمایش وجود ندارد.</p>
+                        }
+
+                    </div>
+
+                    <p id="noResults" style="display:none;">
+                        محصولی با این مشخصات پیدا نشد.
+                    </p>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-bottom">
+            <span>© ۱۴۰۳ نوا موبایل، همه حقوق محفوظ است.</span>
+            <a asp-controller="Home" asp-action="Index">
+                بازگشت به خانه ↑
+            </a>
+        </div>
+    </footer>
+
+    <script>const searchInput = document.getElementById("searchInput");
+        const clearSearch = document.getElementById("clearSearch");
+        const clearFilters = document.getElementById("clearFilters");
+        const sortProducts = document.getElementById("sortProducts");
+        const productGrid = document.getElementById("productGrid");
+        const resultCount = document.getElementById("resultCount");
+        const noResults = document.getElementById("noResults");
+
+        const cards = Array.from(
+            document.querySelectorAll(".shop-product-card")
+        );
+
+        function filterProducts() {
+
+            const search = searchInput.value.trim().toLowerCase();
+
+            const selectedBrands = Array.from(
+                document.querySelectorAll(".brand-filter:checked")
+            ).map(x => x.value);
+
+            const selectedPrices = Array.from(
+                document.querySelectorAll(".price-filter:checked")
+            ).map(x => x.value);
+
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+
+                const name = (card.dataset.name || "").toLowerCase();
+                const brand = (card.dataset.brand || "").toLowerCase();
+                const price = Number(card.dataset.price);
+
+                const matchesSearch =
+                    name.includes(search) || brand.includes(search);
+
+                const matchesBrand =
+                    selectedBrands.length === 0 ||
+                    selectedBrands.some(b => brand.includes(b));
+
+                let matchesPrice = selectedPrices.length === 0;
+
+                if (selectedPrices.includes("under-40") && price < 40000000)
+                    matchesPrice = true;
+
+                if (selectedPrices.includes("40-60") &&
+                    price >= 40000000 && price <= 60000000)
+                    matchesPrice = true;
+
+                if (selectedPrices.includes("over-60") && price > 60000000)
+                    matchesPrice = true;
+
+                const visible =
+                    matchesSearch && matchesBrand && matchesPrice;
+
+                card.style.display = visible ? "" : "none";
+
+                if (visible)
+                    visibleCount++;
+            });
+
+            resultCount.textContent = visibleCount;
+
+            noResults.style.display =
+                visibleCount === 0 ? "block" : "none";
+        }
+
+        function sortProductsList() {
+
+            const mode = sortProducts.value;
+
+            const sorted = [...cards];
+
+            if (mode === "cheap") {
+                sorted.sort((a, b) =>
+                    Number(a.dataset.price) - Number(b.dataset.price)
+                );
+            }
+
+            if (mode === "expensive") {
+                sorted.sort((a, b) =>
+                    Number(b.dataset.price) - Number(a.dataset.price)
+                );
+            }
+
+            sorted.forEach(card => productGrid.appendChild(card));
+        }
+
+        searchInput.addEventListener("input", filterProducts);
+
+        clearSearch.addEventListener("click", function () {
+            searchInput.value = "";
+            filterProducts();
+        });
+
+        clearFilters.addEventListener("click", function () {
+
+            document.querySelectorAll(
+                ".brand-filter, .price-filter"
+            ).forEach(input => input.checked = false);
+
+            searchInput.value = "";
+            sortProducts.value = "recommended";
+
+            sortProductsList();
+            filterProducts();
+        });
+
+        document.querySelectorAll(
+            ".brand-filter, .price-filter"
+        ).forEach(input => {
+            input.addEventListener("change", filterProducts);
+        });
+
+        sortProducts.addEventListener("change", function () {
+            sortProductsList();
+            filterProducts();
+        });</script>
+
+</body>
+</html>

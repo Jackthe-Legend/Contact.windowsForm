@@ -1,0 +1,381 @@
+﻿
+@model project.Models.Product
+
+@{
+    ViewData["Title"] = "افزودن محصول";
+    Layout = null;
+}
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="افزودن محصول جدید">
+    <title>افزودن محصول | پنل ادمین</title>
+
+    <link rel="stylesheet" href="~/admin/assets/css/font-awesome.min.css">
+    <link rel="stylesheet" href="~/admin/assets/css/vazirmatn.css">
+    <link rel="stylesheet" href="~/admin/assets/css/app.css">
+</head>
+
+<body data-root="/admin/"
+      data-page="products-create"
+      data-title="افزودن محصول"
+      data-subtitle="ساخت یک صفحه محصول کامل، قابل جست‌وجو و آماده فروش">
+
+    <main class="page-content" data-app-shell>
+
+        <form asp-controller="Products"
+              asp-action="Create"
+              method="post"
+              enctype="multipart/form-data"
+              class="grid grid-3">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All" class="field-full"></div>
+
+            <div class="span-2 grid">
+
+                <!-- اطلاعات پایه -->
+                <section class="card reveal" style="--delay: 50ms">
+
+                    <div class="section-head">
+                        <div>
+                            <h2>اطلاعات پایه</h2>
+                            <p>عنوان روشن و توضیحات دقیق، نرخ تبدیل را افزایش می‌دهد.</p>
+                        </div>
+                        <span class="badge info">مرحله ۱ از ۴</span>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="field field-full">
+                            <label>نام محصول *</label>
+                            <input class="input" asp-for="Name"
+                                   placeholder="مثلاً Samsung Galaxy A36" required>
+                        </div>
+
+                        <div class="field">
+                            <label>کد کالا (SKU) *</label>
+                            <input class="input" asp-for="SKU"
+                                   placeholder="MOB-SAM-A36" required>
+                        </div>
+
+                        <div class="field">
+                            <label>برند *</label>
+                            <input class="input" asp-for="Brand"
+                                   placeholder="نام برند" required>
+                        </div>
+
+                        <div class="field">
+                            <label>دسته‌بندی *</label>
+                            <select class="select" asp-for="Category" required>
+                                <option value="">انتخاب دسته‌بندی</option>
+                                <option value="موبایل و تبلت">موبایل و تبلت</option>
+                                <option value="کامپیوتر و لپ‌تاپ">کامپیوتر و لپ‌تاپ</option>
+                                <option value="خانه و آشپزخانه">خانه و آشپزخانه</option>
+                                <option value="صوتی و تصویری">صوتی و تصویری</option>
+                                <option value="ورزش و سفر">ورزش و سفر</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>نوع محصول *</label>
+                            <select class="select" asp-for="Type" required>
+                                <option value="کالای فیزیکی">کالای فیزیکی</option>
+                                <option value="محصول دیجیتال">محصول دیجیتال</option>
+                                <option value="خدمت">خدمت</option>
+                            </select>
+                        </div>
+
+                        <div class="field field-full">
+                            <label>معرفی کوتاه *</label>
+                            <textarea class="textarea"
+                                      asp-for="ShortDescription"
+                                      maxlength="280"
+                                      required></textarea>
+                        </div>
+
+                        <div class="field field-full">
+                            <label>توضیحات کامل *</label>
+                            <textarea class="textarea"
+                                      asp-for="Description"
+                                      required></textarea>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- قیمت گذاری و موجودی -->
+                <section class="card reveal" style="--delay: 130ms">
+
+                    <div class="section-head">
+                        <div>
+                            <h2>قیمت‌گذاری و موجودی</h2>
+                            <p>قیمت‌ها را به تومان وارد کنید.</p>
+                        </div>
+                        <span class="badge info">مرحله ۲ از ۴</span>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label>قیمت فروش *</label>
+                            <input class="input" asp-for="Price"
+                                   type="number" min="1000"
+                                   step="1000" required>
+                        </div>
+
+                        <div class="field">
+                            <label>قیمت قبل از تخفیف</label>
+                            <input class="input" asp-for="OldPrice"
+                                   type="number" min="0" step="1000">
+                        </div>
+
+                        <div class="field">
+                            <label>قیمت خرید</label>
+                            <input class="input" asp-for="CostPrice"
+                                   type="number" min="0" step="1000">
+                        </div>
+
+                        <div class="field">
+                            <label>نرخ مالیات *</label>
+                            <select class="select" asp-for="Tax" required>
+                                <option value="معاف از مالیات">معاف از مالیات</option>
+                                <option value="۹ درصد">۹ درصد</option>
+                                <option value="۱۰ درصد">۱۰ درصد</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>موجودی اولیه *</label>
+                            <input class="input" asp-for="Stock"
+                                   type="number" min="0" required>
+                        </div>
+
+                        <div class="field">
+                            <label>هشدار کمبود موجودی *</label>
+                            <input class="input" asp-for="LowStock"
+                                   type="number" min="1" value="5" required>
+                        </div>
+
+                        <label class="switch field-full">
+                            <input type="checkbox" asp-for="Backorder">
+                            <span class="switch-track"></span>
+                            <span>امکان سفارش هنگام اتمام موجودی فعال باشد</span>
+                        </label>
+
+                    </div>
+                </section>
+
+                <!-- ارسال و ابعاد -->
+                <section class="card reveal" style="--delay: 210ms">
+
+                    <div class="section-head">
+                        <div>
+                            <h2>ارسال و ابعاد</h2>
+                            <p>اطلاعات دقیق برای محاسبه هزینه حمل ضروری است.</p>
+                        </div>
+                        <span class="badge info">مرحله ۳ از ۴</span>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label>وزن بسته (گرم) *</label>
+                            <input class="input" asp-for="Weight"
+                                   type="number" min="1" required>
+                        </div>
+
+                        <div class="field">
+                            <label>کلاس ارسال *</label>
+                            <select class="select" asp-for="ShippingClass" required>
+                                <option value="">انتخاب کنید</option>
+                                <option value="استاندارد">استاندارد</option>
+                                <option value="شکننده">شکننده</option>
+                                <option value="سنگین و حجیم">سنگین و حجیم</option>
+                                <option value="نیازمند زنجیره سرد">نیازمند زنجیره سرد</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>طول (سانتی‌متر)</label>
+                            <input class="input" asp-for="Length" type="number" min="0">
+                        </div>
+
+                        <div class="field">
+                            <label>عرض (سانتی‌متر)</label>
+                            <input class="input" asp-for="Width" type="number" min="0">
+                        </div>
+
+                        <div class="field">
+                            <label>ارتفاع (سانتی‌متر)</label>
+                            <input class="input" asp-for="Height" type="number" min="0">
+                        </div>
+
+                        <div class="field">
+                            <label>گارانتی</label>
+                            <input class="input" asp-for="Warranty"
+                                   placeholder="مثلاً ۱۸ ماه شرکتی">
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- ستون کناری -->
+            <aside class="grid">
+
+                <!-- انتشار -->
+                <section class="card reveal" style="--delay: 90ms">
+
+                    <div class="section-head">
+                        <div>
+                            <h3>انتشار</h3>
+                            <p>وضعیت نمایش در فروشگاه</p>
+                        </div>
+                    </div>
+
+                    <div class="field mb-1">
+                        <label>وضعیت *</label>
+                        <select class="select" asp-for="Status" required>
+                            <option value="draft">ذخیره به‌عنوان پیش‌نویس</option>
+                            <option value="active">انتشار فوری</option>
+                            <option value="scheduled">زمان‌بندی انتشار</option>
+                        </select>
+                    </div>
+
+                    <label class="switch mb-1">
+                        <input type="checkbox" asp-for="Featured">
+                        <span class="switch-track"></span>
+                        <span>نمایش در محصولات ویژه</span>
+                    </label>
+
+                    <div class="toolbar">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="fas fa-check"></i>
+                            ذخیره محصول
+                        </button>
+                    </div>
+
+                </section>
+
+                <!-- تصاویر -->
+                <section class="card reveal" style="--delay: 170ms">
+
+                    <div class="section-head">
+                        <div>
+                            <h3>تصاویر محصول</h3>
+                            <p>تصویر نخست به‌عنوان کاور نمایش داده می‌شود.</p>
+                        </div>
+                        <span class="badge info">مرحله ۴ از ۴</span>
+                    </div>
+
+                    <div class="field">
+                        <label>انتخاب تصاویر</label>
+                        <input class="input"
+                               id="product-images"
+                               name="images"
+                               type="file"
+                               accept="image/jpeg,image/png,image/webp"
+                               multiple>
+                    </div>
+
+                    <div class="empty-state">
+                        <i class="fas fa-images"></i>
+                        <strong>تصاویر را انتخاب کنید</strong>
+                        <p>JPG، PNG یا WebP تا ۵ مگابایت</p>
+                    </div>
+
+                </section>
+
+                <!-- سئو -->
+                <section class="card reveal" style="--delay: 250ms">
+
+                    <div class="section-head">
+                        <div>
+                            <h3>بهینه‌سازی جست‌وجو</h3>
+                            <p>نمایش بهتر در موتورهای جست‌وجو</p>
+                        </div>
+                    </div>
+
+                    <div class="field mb-1">
+                        <label>عنوان سئو</label>
+                        <input class="input" asp-for="SeoTitle"
+                               maxlength="60" placeholder="حداکثر ۶۰ نویسه">
+                    </div>
+
+                    <div class="field mb-1">
+                        <label>کلیدواژه‌ها</label>
+                        <input class="input" asp-for="Keywords"
+                               placeholder="با ویرگول جدا کنید">
+                    </div>
+
+                    <div class="field">
+                        <label>توضیحات متا</label>
+                        <textarea class="textarea"
+                                  asp-for="SeoDescription"
+                                  maxlength="160"
+                                  placeholder="حداکثر ۱۶۰ نویسه"></textarea>
+                    </div>
+
+                </section>
+
+                <!-- چک لیست -->
+                <section class="card lift reveal" style="--delay: 320ms">
+
+                    <div class="section-head">
+                        <div>
+                            <h3>چک‌لیست کیفیت</h3>
+                            <p>پیش از انتشار بررسی کنید</p>
+                        </div>
+                    </div>
+
+                    <div class="list">
+
+                        <div class="list-item">
+                            <span class="list-icon">
+                                <i class="fas fa-check"></i>
+                            </span>
+                            <div class="list-copy">
+                                <strong>عنوان و مشخصات دقیق</strong>
+                                <small>بدون ادعای مبهم یا تکراری</small>
+                            </div>
+                        </div>
+
+                        <div class="list-item">
+                            <span class="list-icon">
+                                <i class="fas fa-camera"></i>
+                            </span>
+                            <div class="list-copy">
+                                <strong>حداقل سه تصویر</strong>
+                                <small>پس‌زمینه روشن و وضوح مناسب</small>
+                            </div>
+                        </div>
+
+                        <div class="list-item">
+                            <span class="list-icon">
+                                <i class="fas fa-box"></i>
+                            </span>
+                            <div class="list-copy">
+                                <strong>موجودی و وزن صحیح</strong>
+                                <small>برای جلوگیری از خطای ارسال</small>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </aside>
+
+        </form>
+
+    </main>
+
+    <script src="~/admin/assets/js/app.js"></script>
+
+</body>
+</html>

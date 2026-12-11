@@ -1,0 +1,6 @@
+@model IEnumerable<project.Models.AdminCategoryItemViewModel>
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewBag.AdminPage = "products-categories"; ViewData["Title"] = "دسته‌بندی محصولات"; }
+<div class="card"><div class="section-head"><h2>دسته‌بندی‌های ثبت‌شده در محصولات</h2><a class="btn btn-primary" asp-controller="Products" asp-action="Create">افزودن محصول</a></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>دسته‌بندی</th><th>تعداد محصول</th></tr></thead><tbody>
+@if (Model != null && Model.Any()) { foreach (var category in Model) { <tr><td>@category.Name</td><td>@category.Count</td></tr> } } else { <tr><td colspan="2">هنوز دسته‌بندی‌ای ثبت نشده است.</td></tr> }
+</tbody></table></div><p>دسته‌بندی در ساختار فعلی پروژه به‌صورت فیلد محصول ذخیره می‌شود؛ افزودن دسته جدید از طریق ثبت محصول انجام می‌شود.</p></div>

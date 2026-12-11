@@ -1,0 +1,218 @@
+﻿
+@model List<project.Models.Order>
+
+@{
+    Layout = null;
+    ViewData["Title"] = "سفارشات جدید | پنل ادمین";
+
+    var pendingCount = Model.Count(o => o.Status == "Pending");
+    var processingCount = Model.Count(o => o.Status == "Processing");
+    var totalValue = Model.Sum(o => o.TotalPrice);
+    var todayCount = Model.Count(o => o.CreatedAt.Date == DateTime.UtcNow.Date);
+}
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>سفارشات جدید | پنل ادمین</title>
+
+    <link rel="stylesheet" href="~/admin/assets/css/vazirmatn.css">
+    <link rel="stylesheet" href="~/admin/assets/css/font-awesome.min.css">
+    <link rel="stylesheet" href="~/admin/assets/css/app.css">
+</head>
+
+<body data-root="/admin/"
+      data-page="orders-new"
+      data-title="سفارشات جدید"
+      data-subtitle="بررسی، تأیید و پردازش سفارش‌های تازه">
+
+    <main class="page-content" data-app-shell>
+
+        <section class="grid grid-4 mb-2">
+
+            <article class="card lift">
+                <div class="stat">
+                    <div>
+                        <span class="stat-label">در انتظار بررسی</span>
+                        <div class="stat-value">@pendingCount</div>
+                    </div>
+                    <span class="stat-icon">
+                        <i class="fas fa-hourglass-half"></i>
+                    </span>
+                </div>
+            </article>
+
+            <article class="card lift">
+                <div class="stat">
+                    <div>
+                        <span class="stat-label">آماده پردازش</span>
+                        <div class="stat-value">@processingCount</div>
+                    </div>
+                    <span class="stat-icon">
+                        <i class="fas fa-box-open"></i>
+                    </span>
+                </div>
+            </article>
+
+            <article class="card lift">
+                <div class="stat">
+                    <div>
+                        <span class="stat-label">ارزش کل سفارش‌ها</span>
+                        <div class="stat-value" style="font-size:1.2rem">
+                            @totalValue.ToString("N0")
+                        </div>
+                        <span class="trend">تومان</span>
+                    </div>
+                    <span class="stat-icon">
+                        <i class="fas fa-wallet"></i>
+                    </span>
+                </div>
+            </article>
+
+            <article class="card lift">
+                <div class="stat">
+                    <div>
+                        <span class="stat-label">سفارش‌های امروز</span>
+                        <div class="stat-value">@todayCount</div>
+                    </div>
+                    <span class="stat-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </span>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="card">
+
+            <div class="section-head">
+                <div>
+                    <h2>صف پردازش سفارش‌ها</h2>
+                    <p>فهرست سفارش‌های ثبت‌شده مشتریان</p>
+                </div>
+
+                <a class="btn btn-primary"
+                   asp-controller="Orders"
+                   asp-action="Index">
+                    <i class="fas fa-sync-alt"></i>
+                    به‌روزرسانی
+                </a>
+            </div>
+
+            <div class="toolbar mb-1">
+                <div class="field">
+                    <label for="order-search">جست‌وجوی سفارش</label>
+                    <input class="input"
+                           id="order-search"
+                           type="search"
+                           placeholder="شماره، نام یا شماره تماس"
+                           data-table-search="#new-orders">
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table responsive" id="new-orders">
+
+                    <thead>
+                        <tr>
+                            <th>شماره سفارش</th>
+                            <th>مشتری</th>
+                            <th>مبلغ</th>
+                            <th>تاریخ ثبت</th>
+                            <th>وضعیت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model.Any())
+                        {
+                            foreach (var order in Model)
+                            {
+                                var statusText =
+                                    order.Status == "Pending" ? "در انتظار بررسی" :
+                                    order.Status == "Processing" ? "در حال آماده‌سازی" :
+                                    order.Status == "Shipped" ? "در حال ارسال" :
+                                    order.Status == "Delivered" ? "تحویل‌شده" :
+                                    order.Status;
+
+                                var badgeClass =
+                                    order.Status == "Pending" ? "warning" :
+                                    order.Status == "Processing" ? "info" :
+                                    order.Status == "Shipped" ? "info" :
+                                    order.Status == "Delivered" ? "success" : "secondary";
+
+                                <tr>
+                                    <td data-label="سفارش">
+                                        <strong>#@order.Id</strong>
+                                        <br>
+                                        <span class="stat-label">
+                                            @order.OrderItems.Count قلم کالا
+                                        </span>
+                                    </td>
+
+                                    <td data-label="مشتری">
+                                        <div class="entity">
+                                            <span class="entity-avatar">
+                                                <i class="fas fa-user"></i>
+                                            </span>
+                                            <span>
+                                                @order.FullName
+                                                <br>
+                                                <small class="stat-label">
+                                                    @order.PhoneNumber
+                                                </small>
+                                            </span>
+                                        </div>
+                                    </td>
+
+                                    <td data-label="مبلغ">
+                                        @order.TotalPrice.ToString("N0") تومان
+                                    </td>
+
+                                    <td data-label="تاریخ ثبت">
+                                        @order.CreatedAt.ToLocalTime().ToString("yyyy/MM/dd HH:mm")
+                                    </td>
+
+                                    <td data-label="وضعیت">
+                                        <span class="badge @badgeClass">
+                                            @statusText
+                                        </span>
+                                    </td>
+
+                                    <td data-label="عملیات">
+                                        <a class="action-btn"
+                                           asp-controller="Orders"
+                                           asp-action="Details"
+                                           asp-route-id="@order.Id"
+                                           title="مشاهده جزئیات">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" style="text-align:center;padding:30px">
+                                    هنوز سفارشی ثبت نشده است.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="~/admin/assets/js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+﻿
+@model List<project.Models.CartItem>
+
+@{
+    Layout = null;
+    ViewData["Title"] = "سبد خرید | نوا";
+
+    decimal subtotal = Model.Sum(item => item.TotalPrice);
+}
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>سبد خرید | نوا</title>
+
+    <link rel="stylesheet" href="~/css/styles.css" />
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark">ن</span>
+                نوا
+            </a>
+
+            <nav class="nav">
+                <a asp-controller="Shop" asp-action="Index">
+                    ادامه خرید
+                </a>
+            </nav>
+
+            <div class="header-actions">
+                <span class="muted">سبد خرید</span>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="container">
+
+            <div class="page-hero" style="padding:0 0 40px;background:none">
+
+                <div class="breadcrumb">
+                    <a asp-controller="Home" asp-action="Index">خانه</a>
+                    /
+                    سبد خرید
+                </div>
+
+                <h1>سبد خرید</h1>
+
+            </div>
+
+            <div class="cart-layout">
+
+                <section data-cart-items>
+
+                    @if (Model == null || !Model.Any())
+                    {
+                        <div class="empty-state">
+
+                            <div style="font-size:42px;margin-bottom:12px">
+                                <svg class="svg-icon" aria-hidden="true">
+                                    <use href="/assets/icons.svg#cart"></use>
+                                </svg>
+                            </div>
+
+                            <p>سبد خرید شما هنوز خالی است.</p>
+
+                            <a class="btn btn-primary"
+                               asp-controller="Shop"
+                               asp-action="Index">
+                                دیدن محصولات
+                            </a>
+
+                        </div>
+                    }
+                    else
+                    {
+                        foreach (var item in Model)
+                        {
+                            <div class="cart-item">
+
+                                @if (!string.IsNullOrWhiteSpace(item.ImageName))
+                                {
+                                    <img src="@Url.Content("~/uploads/products/" + item.ImageName)"
+                                         alt="@item.ProductName">
+                                }
+                                else
+                                {
+                                    <div class="cart-image-placeholder">
+                                        تصویر موجود نیست
+                                    </div>
+                                }
+
+                                <div class="cart-item-main">
+
+                                    <h3>@item.ProductName</h3>
+
+                                    <span class="price">
+                                        @item.Price.ToString("N0") تومان
+                                    </span>
+
+                                    <form asp-controller="Cart"
+                                          asp-action="Remove"
+                                          method="post">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@item.ProductId" />
+
+                                        <button type="submit" class="remove">
+                                            حذف از سبد
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                                <div class="quantity">
+
+                                    <form asp-controller="Cart"
+                                          asp-action="Decrease"
+                                          method="post">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@item.ProductId" />
+
+                                        <button type="submit"
+                                                aria-label="کاهش تعداد">
+                                            <svg class="svg-icon" aria-hidden="true">
+                                                <use href="/assets/icons.svg#minus"></use>
+                                            </svg>
+                                        </button>
+
+                                    </form>
+
+                                    <span>@item.Quantity</span>
+
+                                    <form asp-controller="Cart"
+                                          asp-action="Increase"
+                                          method="post">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@item.ProductId" />
+
+                                        <button type="submit"
+                                                aria-label="افزایش تعداد">
+                                            <svg class="svg-icon" aria-hidden="true">
+                                                <use href="/assets/icons.svg#plus"></use>
+                                            </svg>
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                                <strong>
+                                    @item.TotalPrice.ToString("N0") تومان
+                                </strong>
+
+                            </div>
+                        }
+                    }
+
+                </section>
+
+                <aside class="summary">
+
+                    <h3>خلاصه سفارش</h3>
+
+                    <div class="summary-row">
+                        <span>جمع محصولات</span>
+
+                        <strong>
+                            @subtotal.ToString("N0") تومان
+                        </strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>هزینه ارسال</span>
+                        <span>رایگان</span>
+                    </div>
+
+                    <div class="summary-row summary-total">
+                        <span>مبلغ قابل پرداخت</span>
+
+                        <strong>
+                            @subtotal.ToString("N0") تومان
+                        </strong>
+                    </div>
+
+                    @if (Model != null && Model.Any())
+                    {
+                        <a class="btn btn-primary"
+                           asp-controller="Checkout"
+                           asp-action="Index">
+                            ادامه و پرداخت
+                        </a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-primary is-disabled"
+                           asp-controller="Shop"
+                           asp-action="Index"
+                           aria-disabled="true">
+                            ادامه و پرداخت
+                        </a>
+                    }
+
+                </aside>
+
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

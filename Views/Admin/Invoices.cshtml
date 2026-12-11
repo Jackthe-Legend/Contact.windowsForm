@@ -1,0 +1,4 @@
+@model IEnumerable<project.Models.Order>
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewBag.AdminPage = "finance-invoices"; ViewData["Title"] = "صورتحساب‌ها"; }
+
+<div class="card"><h2>صورتحساب سفارش‌ها</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>شماره</th><th>مشتری</th><th>تاریخ</th><th>مبلغ</th><th>جزئیات</th></tr></thead><tbody>@foreach (var o in Model) { <tr><td>#@o.Id</td><td>@o.FullName</td><td>@o.CreatedAt.ToString("yyyy/MM/dd HH:mm")</td><td>@o.TotalPrice.ToString("N0")</td><td><a href="/Orders/Details/@o.Id">مشاهده</a></td></tr> }</tbody></table></div></div>

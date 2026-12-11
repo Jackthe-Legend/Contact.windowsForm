@@ -1,0 +1,414 @@
+
+@model project.Models.Order
+
+@{
+    Layout = null;
+    ViewData["Title"] = "جزئیات سفارش";
+
+    var statusText =
+        Model.Status == "Pending" ? "در انتظار بررسی" :
+        Model.Status == "Processing" ? "در حال آماده‌سازی" :
+        Model.Status == "Shipped" ? "در حال ارسال" :
+        Model.Status == "Delivered" ? "تحویل‌شده" :
+        Model.Status;
+
+    var badgeClass =
+        Model.Status == "Pending" ? "warning" :
+        Model.Status == "Processing" ? "info" :
+        Model.Status == "Shipped" ? "info" :
+        Model.Status == "Delivered" ? "success" : "secondary";
+}
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>جزئیات سفارش | پنل ادمین</title>
+
+    <link rel="stylesheet" href="~/admin/assets/css/vazirmatn.css">
+    <link rel="stylesheet" href="~/admin/assets/css/font-awesome.min.css">
+    <link rel="stylesheet" href="~/admin/assets/css/app.css">
+
+    <style>
+
+        .order-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .order-info-item {
+            padding: 14px;
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 12px;
+        }
+
+            .order-info-item span {
+                display: block;
+                color: #aaa;
+                font-size: .85rem;
+                margin-bottom: 7px;
+            }
+
+            .order-info-item strong {
+                font-size: .95rem;
+                color: #fff;
+            }
+
+        /* آدرس و کد پستی */
+        .order-address {
+            background: rgba(255,255,255,.04);
+            color: #e8e8f0;
+            border: 1px solid rgba(255,255,255,.15);
+            padding: 18px;
+            border-radius: 12px;
+            line-height: 2.2;
+            margin-top: 20px;
+        }
+
+            .order-address strong {
+                display: inline-block;
+                color: #f5c400;
+                margin-bottom: 5px;
+            }
+
+            .order-address p {
+                color: #fff;
+                margin: 5px 0 12px;
+                overflow-wrap: anywhere;
+            }
+
+            .order-address span {
+                color: #fff;
+            }
+
+        .order-product-image {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255,255,255,.18);
+            padding-top: 18px;
+            margin-top: 15px;
+            font-size: 1.1rem;
+        }
+
+        .status-form {
+            max-width: 450px;
+        }
+
+            .status-form select {
+                width: 100%;
+            }
+
+        .order-message {
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            background: #eaf7ef;
+            color: #246b45;
+        }
+
+        @@media(max-width:760px) {
+            .order-info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body data-root="/admin/"
+      data-page="orders-new"
+      data-title="جزئیات سفارش"
+      data-subtitle="مشاهده و مدیریت سفارش مشتری">
+
+    <main class="page-content" data-app-shell>
+
+        <!-- اطلاعات اصلی سفارش -->
+        <section class="card mb-2">
+
+            <div class="section-head">
+                <div>
+                    <h2>سفارش شماره #@Model.Id</h2>
+
+                    <p>
+                        تاریخ ثبت:
+                        @Model.CreatedAt.ToLocalTime().ToString("yyyy/MM/dd HH:mm")
+                    </p>
+                </div>
+
+                <span class="badge @badgeClass">
+                    @statusText
+                </span>
+            </div>
+
+            <div class="order-info-grid">
+
+                <div class="order-info-item">
+                    <span>نام مشتری</span>
+                    <strong>@Model.FullName</strong>
+                </div>
+
+                <div class="order-info-item">
+                    <span>شماره تماس</span>
+                    <strong>@Model.PhoneNumber</strong>
+                </div>
+
+                <div class="order-info-item">
+                    <span>شهر</span>
+                    <strong>@Model.City</strong>
+                </div>
+
+            </div>
+
+            <!-- آدرس تحویل -->
+            <div class="order-address">
+
+                <strong>آدرس تحویل:</strong>
+
+                <p>
+                    @(string.IsNullOrWhiteSpace(Model.Address)
+                        ? "آدرسی ثبت نشده است."
+                        : Model.Address)
+                </p>
+
+                <strong>کد پستی:</strong>
+
+                <span>
+                    @(string.IsNullOrWhiteSpace(Model.PostalCode)
+                        ? "ثبت نشده است"
+                        : Model.PostalCode)
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- محصولات سفارش -->
+        <section class="card mb-2">
+
+            <div class="section-head">
+                <div>
+                    <h2>محصولات سفارش</h2>
+                    <p>فهرست کالاهای خریداری‌شده توسط مشتری</p>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+
+                <table class="data-table responsive">
+
+                    <thead>
+                        <tr>
+                            <th>محصول</th>
+                            <th>قیمت واحد</th>
+                            <th>تعداد</th>
+                            <th>قیمت کل</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model.OrderItems)
+                        {
+                            <tr>
+
+                                <td data-label="محصول">
+                                    <div class="entity">
+
+                                        @if (!string.IsNullOrEmpty(item.Product?.ImageName))
+                                        {
+                                            <img class="order-product-image"
+                                                 src="@Url.Content("~/uploads/products/" + item.Product.ImageName)"
+                                                 alt="@item.Product.Name">
+                                        }
+
+                                        <strong>
+                                            @(item.Product?.Name ?? "محصول حذف‌شده")
+                                        </strong>
+
+                                    </div>
+                                </td>
+
+                                <td data-label="قیمت واحد">
+                                    @item.UnitPrice.ToString("N0") تومان
+                                </td>
+
+                                <td data-label="تعداد">
+                                    @item.Quantity
+                                </td>
+
+                                <td data-label="قیمت کل">
+                                    @item.TotalPrice.ToString("N0") تومان
+                                </td>
+
+                            </tr>
+                        }
+
+                        @if (!Model.OrderItems.Any())
+                        {
+                            <tr>
+                                <td colspan="4" style="text-align:center">
+                                    محصولی برای این سفارش ثبت نشده است.
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- خلاصه مالی -->
+        <section class="card mb-2">
+
+            <div class="section-head">
+                <div>
+                    <h2>خلاصه مالی سفارش</h2>
+                </div>
+            </div>
+
+            <div class="list">
+
+                <div class="list-item">
+                    <span class="list-copy">جمع محصولات</span>
+                    <strong>
+                        @Model.TotalPrice.ToString("N0") تومان
+                    </strong>
+                </div>
+
+                <div class="list-item">
+                    <span class="list-copy">هزینه ارسال</span>
+                    <strong>رایگان</strong>
+                </div>
+
+            </div>
+
+            <div class="order-total">
+                <strong>مبلغ نهایی</strong>
+
+                <strong>
+                    @Model.TotalPrice.ToString("N0") تومان
+                </strong>
+            </div>
+
+        </section>
+
+        <!-- تغییر وضعیت سفارش -->
+        <section class="card mb-2">
+
+            <div class="section-head">
+                <div>
+                    <h2>مدیریت وضعیت سفارش</h2>
+                    <p>وضعیت سفارش مشتری را تغییر بده.</p>
+                </div>
+            </div>
+
+            @if (TempData["OrderMessage"] != null)
+            {
+                <div class="order-message">
+                    @TempData["OrderMessage"]
+                </div>
+            }
+
+            <form asp-controller="Orders"
+                  asp-action="UpdateStatus"
+                  method="post"
+                  class="status-form">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="id"
+                       value="@Model.Id">
+
+                <div class="field">
+
+                    <label for="status">وضعیت سفارش</label>
+
+                    <select class="input" id="status" name="status">
+
+                        @if (Model.Status == "Pending")
+                        {
+                            <option value="Pending" selected>در انتظار بررسی</option>
+                        }
+                        else
+                        {
+                            <option value="Pending">در انتظار بررسی</option>
+                        }
+
+                        @if (Model.Status == "Processing")
+                        {
+                            <option value="Processing" selected>در حال آماده‌سازی</option>
+                        }
+                        else
+                        {
+                            <option value="Processing">در حال آماده‌سازی</option>
+                        }
+
+                        @if (Model.Status == "Shipped")
+                        {
+                            <option value="Shipped" selected>در حال ارسال</option>
+                        }
+                        else
+                        {
+                            <option value="Shipped">در حال ارسال</option>
+                        }
+
+                        @if (Model.Status == "Delivered")
+                        {
+                            <option value="Delivered" selected>تحویل‌شده</option>
+                        }
+                        else
+                        {
+                            <option value="Delivered">تحویل‌شده</option>
+                        }
+
+                    </select>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary"
+                        style="margin-top:18px">
+
+                    <i class="fas fa-save"></i>
+                    ذخیره وضعیت سفارش
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- بازگشت -->
+        <div class="toolbar">
+
+            <a class="btn btn-secondary"
+               asp-controller="Orders"
+               asp-action="Index">
+
+                <i class="fas fa-arrow-right"></i>
+                بازگشت به سفارش‌ها
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <script src="~/admin/assets/js/app.js"></script>
+
+</body>
+</html>

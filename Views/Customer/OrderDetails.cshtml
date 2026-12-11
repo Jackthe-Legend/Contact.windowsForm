@@ -1,0 +1,379 @@
+﻿
+@model project.Models.Order
+
+@{
+    Layout = null;
+    ViewData["Title"] = "جزئیات سفارش | نوا";
+
+    var status = Model.Status ?? "Pending";
+
+    var statusText = status == "Pending" ? "در انتظار بررسی" :
+                     status == "Processing" ? "در حال آماده‌سازی" :
+                     status == "Shipped" ? "در حال ارسال" :
+                     status == "Delivered" ? "تحویل داده شده" : status;
+
+    int currentStep = status == "Pending" ? 1 :
+                      status == "Processing" ? 2 :
+                      status == "Shipped" ? 3 :
+                      status == "Delivered" ? 4 : 0;
+}
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/shop/css/styles.css">
+
+    <style>
+
+        .order-detail-grid {
+            display: grid;
+            grid-template-columns: minmax(0,1.5fr) minmax(280px,.8fr);
+            gap: 24px
+        }
+
+        .order-status-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 22px;
+            border-radius: 18px;
+            background: #eef8f2;
+            border: 1px solid #ccebd8;
+            margin-bottom: 20px
+        }
+
+            .order-status-banner strong {
+                display: block;
+                font-size: 1.15rem;
+                margin-bottom: 6px
+            }
+
+            .order-status-banner span {
+                color: #527060
+            }
+
+        .order-card {
+            background: #fff;
+            border: 1px solid #e8e9e5;
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 20px
+        }
+
+            .order-card h2 {
+                font-size: 1.1rem;
+                margin: 0 0 20px
+            }
+
+        .order-meta {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 16px
+        }
+
+            .order-meta span, .address-box span {
+                display: block;
+                color: #777;
+                font-size: .85rem;
+                margin-bottom: 6px
+            }
+
+            .order-meta strong {
+                font-size: .95rem
+            }
+
+        .order-product {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid #eee
+        }
+
+            .order-product:last-child {
+                border-bottom: 0;
+                padding-bottom: 0
+            }
+
+            .order-product img {
+                width: 76px;
+                height: 76px;
+                object-fit: cover;
+                border-radius: 12px
+            }
+
+        .order-product-info {
+            flex: 1
+        }
+
+            .order-product-info strong, .order-product-info span {
+                display: block
+            }
+
+            .order-product-info span {
+                color: #777;
+                font-size: .88rem;
+                margin-top: 6px
+            }
+
+        .order-product-price {
+            font-weight: 700
+        }
+
+        .order-timeline {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 8px;
+            position: relative
+        }
+
+            .order-timeline:before {
+                content: "";
+                position: absolute;
+                top: 13px;
+                right: 8%;
+                left: 8%;
+                height: 2px;
+                background: #dfe6e1
+            }
+
+        .timeline-step {
+            position: relative;
+            text-align: center;
+            color: #888;
+            font-size: .82rem
+        }
+
+            .timeline-step i {
+                display: grid;
+                place-items: center;
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+                background: #e7ebe8;
+                color: #68736c;
+                font-style: normal;
+                margin: 0 auto 10px;
+                position: relative
+            }
+
+            .timeline-step.done, .timeline-step.current {
+                color: #246b45
+            }
+
+                .timeline-step.done i, .timeline-step.current i {
+                    background: #2d8a58;
+                    color: #fff
+                }
+
+        .address-box {
+            line-height: 1.9;
+            color: #444
+        }
+
+        .summary .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            gap: 12px
+        }
+
+        .summary .summary-total {
+            border-top: 1px solid #eee;
+            margin-top: 8px;
+            padding-top: 16px;
+            font-size: 1.05rem
+        }
+
+        @@media(max-width:760px) {
+            .order-detail-grid {
+                grid-template-columns: 1fr
+            }
+
+            .order-meta {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .order-status-banner {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .order-timeline {
+                gap: 2px
+            }
+
+            .timeline-step {
+                font-size: .72rem
+            }
+
+            .order-product {
+                flex-wrap: wrap
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark">ن</span>نوا
+            </a>
+
+            <nav class="nav">
+                <a asp-controller="Home" asp-action="Index">خانه</a>
+                <a asp-controller="Shop" asp-action="Index">فروشگاه</a>
+                <a class="active" asp-controller="Customer" asp-action="Index">حساب من</a>
+            </nav>
+
+            <div class="header-actions">
+                <a class="icon-btn" asp-controller="Cart" asp-action="Index">
+                    سبد خرید
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="container">
+
+            <div class="page-hero" style="padding:0 0 32px;background:none">
+                <div class="breadcrumb">
+                    <a asp-controller="Customer" asp-action="Index">پنل مشتری</a>
+                    / سفارش #@Model.Id
+                </div>
+                <h1>جزئیات سفارش</h1>
+            </div>
+
+            <div class="order-status-banner">
+                <div>
+                    <strong>وضعیت سفارش: @statusText</strong>
+                    <span>وضعیت فعلی سفارش شما در سیستم نوا</span>
+                </div>
+            </div>
+
+            <div class="order-detail-grid">
+
+                <div>
+
+                    <section class="order-card">
+                        <h2>وضعیت سفارش</h2>
+
+                        <div class="order-timeline">
+                            <div class="timeline-step @(currentStep >= 1 ? "done" : "")">
+                                <i>@(currentStep >= 1 ? "✓" : "۱")</i>
+                                ثبت سفارش
+                            </div>
+
+                            <div class="timeline-step @(currentStep >= 2 ? "done" : "")">
+                                <i>@(currentStep >= 2 ? "✓" : "۲")</i>
+                                آماده‌سازی
+                            </div>
+
+                            <div class="timeline-step @(currentStep >= 3 ? "current" : "")">
+                                <i>@(currentStep >= 3 ? "✓" : "۳")</i>
+                                ارسال
+                            </div>
+
+                            <div class="timeline-step @(currentStep >= 4 ? "done" : "")">
+                                <i>@(currentStep >= 4 ? "✓" : "۴")</i>
+                                تحویل
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="order-card">
+                        <h2>محصولات سفارش</h2>
+
+                        @foreach (var item in Model.OrderItems)
+                        {
+                            <div class="order-product">
+
+                                @if (!string.IsNullOrEmpty(item.Product?.ImageName))
+                                {
+                                    <img src="@Url.Content("~/uploads/products/" + item.Product.ImageName)"
+                                         alt="@item.Product.Name">
+                                }
+
+                                <div class="order-product-info">
+                                    <strong>@(item.Product?.Name ?? "محصول حذف‌شده")</strong>
+                                    <span>تعداد: @item.Quantity</span>
+                                </div>
+
+                                <b class="order-product-price">
+                                    @item.TotalPrice.ToString("N0") تومان
+                                </b>
+
+                            </div>
+                        }
+                    </section>
+
+                    <section class="order-card">
+                        <h2>آدرس تحویل</h2>
+
+                        <div class="address-box">
+                            <span>تحویل‌گیرنده</span>
+
+                            <strong>
+                                @Model.FullName · @Model.PhoneNumber
+                            </strong>
+
+                            <p>
+                                @Model.City، @Model.Address
+                            </p>
+
+                            <span>کد پستی: @Model.PostalCode</span>
+                        </div>
+                    </section>
+
+                </div>
+
+                <aside class="summary order-card">
+                    <h2>خلاصه سفارش</h2>
+
+                    <div class="summary-row">
+                        <span>جمع محصولات</span>
+                        <strong>@Model.TotalPrice.ToString("N0") تومان</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>هزینه ارسال</span>
+                        <span>رایگان</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>روش پرداخت</span>
+                        <span>بدون پرداخت آنلاین</span>
+                    </div>
+
+                    <div class="summary-row summary-total">
+                        <span>مبلغ نهایی</span>
+                        <strong>@Model.TotalPrice.ToString("N0") تومان</strong>
+                    </div>
+
+                    <p class="muted" style="font-size:.85rem;margin-top:18px">
+                        شماره سفارش: #@Model.Id
+                        <br>
+                        تاریخ ثبت: @Model.CreatedAt.ToLocalTime().ToString("yyyy/MM/dd")
+                    </p>
+
+                    <a class="btn btn-secondary"
+                       style="display:block;text-align:center;margin-top:20px"
+                       asp-controller="Customer"
+                       asp-action="Index">
+                        بازگشت به پنل مشتری
+                    </a>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

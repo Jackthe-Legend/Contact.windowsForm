@@ -1,0 +1,175 @@
+﻿
+@model List<project.Models.CartItem>
+
+@{
+    Layout = null;
+    ViewData["Title"] = "تکمیل سفارش | نوا";
+
+    decimal totalPrice = Model.Sum(x => x.TotalPrice);
+}
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="@Url.Content("~/shop/css/styles.css")">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a class="brand" asp-controller="Shop" asp-action="Index">
+                <span class="brand-mark">ن</span>نوا
+            </a>
+
+            <div class="header-actions">
+                <span class="muted">تکمیل سفارش</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="container">
+
+            <div class="page-hero" style="padding:0 0 40px;background:none">
+                <div class="breadcrumb">سبد خرید / تکمیل سفارش</div>
+                <h1>تکمیل سفارش</h1>
+            </div>
+
+            @if (TempData["CheckoutMessage"] != null)
+            {
+                <div class="form-section">
+                    @TempData["CheckoutMessage"]
+                </div>
+            }
+
+            <div class="checkout-grid">
+
+                <form asp-controller="Checkout"
+                      asp-action="PlaceOrder"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-section">
+                        <h3>اطلاعات گیرنده</h3>
+
+                        <div class="form-grid">
+
+                            <label class="field">
+                                <span>نام و نام خانوادگی</span>
+                                <input type="text"
+                                       name="fullName"
+                                       required
+                                       maxlength="150"
+                                       placeholder="مثلاً علی رضایی">
+                            </label>
+
+                            <label class="field">
+                                <span>شماره موبایل</span>
+                                <input type="tel"
+                                       name="phoneNumber"
+                                       required
+                                       maxlength="20"
+                                       placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+                            </label>
+
+                            <label class="field full">
+                                <span>آدرس کامل</span>
+                                <input type="text"
+                                       name="address"
+                                       required
+                                       maxlength="1000"
+                                       placeholder="استان، شهر، خیابان، پلاک و واحد">
+                            </label>
+
+                            <label class="field">
+                                <span>کد پستی</span>
+                                <input type="text"
+                                       name="postalCode"
+                                       maxlength="10"
+                                       placeholder="۱۰ رقمی">
+                            </label>
+
+                            <label class="field">
+                                <span>شهر</span>
+                                <input type="text"
+                                       name="city"
+                                       maxlength="100"
+                                       placeholder="نام شهر">
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>روش پرداخت</h3>
+
+                        <div class="payment-box">
+                            <label class="radio-line">
+                                <input type="radio"
+                                       checked
+                                       name="paymentMethod"
+                                       value="ثبت بدون پرداخت آنلاین">
+                                ثبت سفارش بدون پرداخت آنلاین
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" type="submit">
+                        ثبت نهایی سفارش
+                    </button>
+
+                </form>
+
+                <aside class="summary">
+
+                    <h3>سفارش شما</h3>
+
+                    @foreach (var item in Model)
+                    {
+                        <div class="summary-row">
+                            <span>
+                                @item.ProductName × @item.Quantity
+                            </span>
+
+                            <strong>
+                                @item.TotalPrice.ToString("N0") تومان
+                            </strong>
+                        </div>
+                    }
+
+                    <div class="summary-row">
+                        <span>جمع سفارش</span>
+                        <strong>@totalPrice.ToString("N0") تومان</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>ارسال</span>
+                        <span>رایگان</span>
+                    </div>
+
+                    <div class="summary-row summary-total">
+                        <span>مبلغ نهایی</span>
+                        <strong>@totalPrice.ToString("N0") تومان</strong>
+                    </div>
+
+                </aside>
+
+            </div>
+
+            <p style="margin-top:25px">
+                <a asp-controller="Cart" asp-action="Index">
+                    بازگشت به سبد خرید
+                </a>
+            </p>
+
+        </div>
+    </main>
+
+</body>
+</html>

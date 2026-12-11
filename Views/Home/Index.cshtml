@@ -1,0 +1,245 @@
+﻿
+@{
+    Layout = null;
+    ViewData["Title"] = "نوا موبایل | انتخاب هوشمندانه";
+}
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/shop/css/styles.css" />
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="container topbar-inner">
+            <span>ارسال رایگان برای سفارش‌های بالای ۲ میلیون تومان</span>
+            <span>پشتیبانی هر روز، ۹ تا ۲۱</span>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container header-inner">
+
+            <a class="brand" asp-controller="Shop" asp-action="Index">
+                <span class="brand-mark">ن</span>
+                نوا موبایل
+            </a>
+
+            <nav class="nav">
+                <a class="active" asp-controller="Shop" asp-action="Index">خانه</a>
+                <a asp-controller="Shop" asp-action="Index">گوشی‌ها</a>
+                <a href="#categories">برندها</a>
+                <a href="#story">راهنمای خرید</a>
+            </nav>
+
+            <div class="header-actions">
+                <a class="icon-btn" asp-controller="Shop" asp-action="Index">
+                    <svg class="svg-icon">
+                        <use href="~/shop/assets/icons.svg#search"></use>
+                    </svg>
+                </a>
+
+                <a class="icon-btn" asp-controller="Account" asp-action="Login">
+                    <svg class="svg-icon">
+                        <use href="~/shop/assets/icons.svg#user"></use>
+                    </svg>
+                </a>
+
+                <a class="icon-btn" asp-controller="Cart" asp-action="Index">
+                    <svg class="svg-icon">
+                        <use href="~/shop/assets/icons.svg#cart"></use>
+                    </svg>
+                    <b class="badge" data-cart-count>0</b>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="container hero-grid">
+
+                <div class="reveal">
+                    <span class="eyebrow">نسل تازه، همین حالا در نوا</span>
+
+                    <h1>گوشی‌ای که با زندگی شما هماهنگ است.</h1>
+
+                    <p>
+                        مقایسه کن، با خیال راحت انتخاب کن و گوشی جدیدت را
+                        سریع و مطمئن تحویل بگیر.
+                    </p>
+
+                    <div class="actions">
+                        <a class="btn btn-primary"
+                           asp-controller="Shop" asp-action="Index">
+                            دیدن گوشی‌ها ←
+                        </a>
+
+                        <a class="btn btn-secondary" href="#categories">
+                            مقایسه برندها
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal">
+                    <img class="hero-image"
+                         src="~/shop/assets/images/phone-hero.jpg"
+                         alt="گوشی هوشمند جدید">
+                </div>
+
+            </div>
+        </section>
+
+        <section class="feature-strip">
+            <div class="container feature-grid">
+
+                <div class="feature">
+                    <strong>ارسال فوری تهران</strong>
+                    <span>سراسر کشور در ۲ تا ۴ روز</span>
+                </div>
+
+                <div class="feature">
+                    <strong>ضمانت اصالت کالا</strong>
+                    <span>خریدی مطمئن و شفاف</span>
+                </div>
+
+                <div class="feature">
+                    <strong>گارانتی معتبر</strong>
+                    <span>۱۸ ماه خدمات پس از فروش</span>
+                </div>
+
+                <div class="feature">
+                    <strong>مشاوره تخصصی</strong>
+                    <span>قبل و بعد از خرید</span>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section popular-section">
+            <div class="container">
+
+                <div class="section-head">
+                    <div>
+                        <div class="section-kicker">انتخاب‌های این هفته</div>
+                        <h2>گوشی‌های محبوب کاربران</h2>
+                    </div>
+
+                    <a class="link-arrow"
+                       asp-controller="Shop" asp-action="Products">
+                        همه گوشی‌ها ←
+                    </a>
+                </div>
+
+                <div class="simple-product-grid">
+
+                    <article class="simple-product-card">
+                        <a class="simple-product-image" href="#">
+                            <img src="~/shop/assets/images/iphone.jpg"
+                                 alt="آیفون ۱۵ پرو مکس">
+                        </a>
+
+                        <div class="simple-product-info">
+                            <h3>آیفون ۱۵ پرو مکس</h3>
+                            <strong>۶۸,۹۰۰,۰۰۰ تومان</strong>
+                        </div>
+                    </article>
+
+                    <article class="simple-product-card">
+                        <a class="simple-product-image" href="#">
+                            <img src="~/shop/assets/images/phone-blue.jpg"
+                                 alt="سامسونگ گلکسی S24 اولترا">
+                        </a>
+
+                        <div class="simple-product-info">
+                            <h3>Galaxy S24 Ultra</h3>
+                            <strong>۵۷,۹۰۰,۰۰۰ تومان</strong>
+                        </div>
+                    </article>
+
+                    <article class="simple-product-card">
+                        <a class="simple-product-image" href="#">
+                            <img src="~/shop/assets/images/phone-hand.jpg"
+                                 alt="گوگل پیکسل ۹ پرو">
+                        </a>
+
+                        <div class="simple-product-info">
+                            <h3>Google Pixel 9 Pro</h3>
+                            <strong>۴۹,۸۰۰,۰۰۰ تومان</strong>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="categories">
+            <div class="container">
+                <div class="section-head">
+                    <h2>دسته‌بندی گوشی‌ها</h2>
+                </div>
+
+                <div class="category-grid">
+                    <a class="category" href="#">
+                        <img src="~/shop/assets/images/iphone.jpg" alt="">
+                        <h3>اپل</h3>
+                    </a>
+
+                    <a class="category" href="#">
+                        <img src="~/shop/assets/images/phone-blue.jpg" alt="">
+                        <h3>سامسونگ</h3>
+                    </a>
+
+                    <a class="category" href="#">
+                        <img src="~/shop/assets/images/phone-camera.jpg" alt="">
+                        <h3>اندروید</h3>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="story">
+            <div class="container">
+                <div class="newsletter">
+                    <h2>قبل از خرید، هوشمندانه‌تر انتخاب کن.</h2>
+                    <p>مقایسه مدل‌ها و راهنمای انتخاب</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a class="brand" asp-controller="Shop" asp-action="Index">
+                        نوا موبایل
+                    </a>
+                    <p>فروشگاه تخصصی موبایل</p>
+                </div>
+
+                <div>
+                    <h4>خرید گوشی</h4>
+                    <a asp-controller="Shop" asp-action="Products">همه گوشی‌ها</a>
+                </div>
+
+                <div>
+                    <h4>خدمات نوا</h4>
+                    <a asp-controller="Cart" asp-action="Index">سبد خرید</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/shop/js/app.js"></script>
+
+</body>
+</html>

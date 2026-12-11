@@ -1,0 +1,10 @@
+@model IEnumerable<project.Models.AdminUserListItemViewModel>
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewBag.AdminPage = "users-roles"; ViewData["Title"] = "مدیریت نقش‌ها"; }
+<div class="card">
+    @if (TempData["AdminMessage"] != null) { <div class="alert alert-info">@TempData["AdminMessage"]</div> }
+    <h2>تعیین نقش کاربران</h2><p>تغییر نقش مدیر دسترسی کامل پنل مدیریت را فعال می‌کند.</p>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>کاربر</th><th>شماره</th><th>نقش فعلی</th><th>تغییر نقش</th></tr></thead><tbody>
+    @if (Model != null && Model.Any()) { foreach (var item in Model) { var currentRole = item.Roles != null && item.Roles.Contains("Admin") ? "Admin" : "Customer"; <tr><td>@(item.User.FullName ?? item.User.UserName)</td><td>@item.User.PhoneNumber</td><td>@(item.Roles != null ? string.Join("، ", item.Roles) : "-")</td><td><form method="post" asp-controller="Admin" asp-action="SetRole">@Html.AntiForgeryToken()<input type="hidden" name="userId" value="@item.User.Id"/><select name="role" class="form-control"><option value="Customer" selected="@(currentRole == "Customer")">مشتری</option><option value="Admin" selected="@(currentRole == "Admin")">مدیر</option></select><button class="btn btn-primary btn-sm" type="submit">ذخیره</button></form></td></tr> } }
+    else { <tr><td colspan="4">کاربری برای نمایش وجود ندارد.</td></tr> }
+    </tbody></table></div>
+</div>

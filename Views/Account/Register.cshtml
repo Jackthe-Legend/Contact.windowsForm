@@ -1,0 +1,139 @@
+﻿
+@model project.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "ثبت‌نام | نوا";
+    Layout = null;
+}
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ثبت‌نام | نوا</title>
+
+    <link rel="stylesheet" href="~/css/styles.css">
+    <link rel="stylesheet" href="~/css/auth.css">
+</head>
+
+<body>
+    <main class="auth-page">
+        <section class="auth-shell">
+
+            <aside class="auth-showcase">
+                <a class="auth-brand" href="/">
+                    <span>ن</span>نوا
+                </a>
+
+                <div class="auth-showcase-copy">
+                    <small>تجربه‌ای ساده برای خریدی هوشمند</small>
+
+                    <h1>خوش آمدید به دنیای نوا</h1>
+
+                    <p>
+                        با حساب کاربری خود، سفارش‌ها و علاقه‌مندی‌هایتان
+                        را همیشه همراه داشته باشید.
+                    </p>
+
+                    <div class="auth-benefits">
+                        <div class="auth-benefit">
+                            <i>✓</i>
+                            <span>پیگیری آسان سفارش‌ها</span>
+                        </div>
+
+                        <div class="auth-benefit">
+                            <i>✓</i>
+                            <span>خرید سریع و آسان</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="auth-panel">
+
+                <div class="auth-panel-head">
+                    <div>
+                        <h2>ساخت حساب کاربری</h2>
+                        <p>برای عضویت در نوا اطلاعات خود را وارد کنید.</p>
+                    </div>
+
+                    <a class="auth-close" href="/" aria-label="بازگشت">×</a>
+                </div>
+
+                <div class="auth-message" data-auth-message>
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div asp-validation-summary="All"
+                             class="text-danger"></div>
+                    }
+                </div>
+
+                <form class="auth-form"
+                      asp-controller="Account"
+                      asp-action="Register"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <label class="auth-field">
+                        <span>نام و نام خانوادگی</span>
+
+                        <input asp-for="FullName"
+                               type="text"
+                               required
+                               placeholder="مثلاً سارا محمدی">
+
+                        <span asp-validation-for="FullName"
+                              class="text-danger"></span>
+                    </label>
+
+                    <label class="auth-field">
+                        <span>شماره موبایل</span>
+
+                        <input asp-for="PhoneNumber"
+                               class="auth-phone"
+                               type="tel"
+                               inputmode="numeric"
+                               required
+                               placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹">
+
+                        <span asp-validation-for="PhoneNumber"
+                              class="text-danger"></span>
+                    </label>
+
+                    <label class="auth-field">
+                        <span>رمز ثابت</span>
+
+                        <input asp-for="Password"
+                               type="password"
+                               minlength="6"
+                               required
+                               placeholder="حداقل ۶ کاراکتر">
+
+                        <span asp-validation-for="Password"
+                              class="text-danger"></span>
+                    </label>
+
+                    <button class="btn btn-primary auth-submit"
+                            type="submit">
+                        ساخت حساب کاربری
+                    </button>
+
+                    <p class="auth-note">
+                        با ثبت‌نام، قوانین و حریم خصوصی نوا را می‌پذیرید.
+                    </p>
+
+                </form>
+
+                <p class="auth-switch">
+                    قبلاً حساب ساخته‌اید؟
+                    <a href="/Account/Login">وارد شوید</a>
+                </p>
+
+            </section>
+        </section>
+    </main>
+</body>
+</html>
+

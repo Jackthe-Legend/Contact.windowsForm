@@ -1,0 +1,243 @@
+﻿
+@model project.Models.Product
+
+@{
+    ViewData["Title"] = "حذف محصول";
+}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>حذف محصول | پنل مدیریت</title>
+
+    <link rel="stylesheet" href="~/admin/assets/css/vazirmatn.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Vazirmatn, Tahoma, sans-serif;
+            background: #f4f6fb;
+            color: #263248;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 65px auto;
+            padding: 20px;
+        }
+
+        .delete-card {
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 8px 30px rgba(30, 50, 90, .06);
+            border: 1px solid #edf0f5;
+        }
+
+        .warning-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #fff0f0;
+            color: #e05252;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 23px;
+            margin-bottom: 10px;
+            color: #263248;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #8993a5;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        .product-info {
+            background: #f8f9fd;
+            border: 1px solid #edf0f5;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 25px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9edf4;
+            font-size: 13px;
+            gap: 15px;
+        }
+
+            .info-row:last-child {
+                border-bottom: none;
+            }
+
+        .info-label {
+            color: #8993a5;
+        }
+
+        .info-value {
+            color: #263248;
+            font-weight: 600;
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+
+        .warning-text {
+            background: #fff8e9;
+            border: 1px solid #f9e5b7;
+            color: #9c7525;
+            padding: 13px;
+            border-radius: 9px;
+            font-size: 12px;
+            line-height: 2;
+            margin-bottom: 25px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .delete-btn {
+            flex: 1;
+            background: #e05252;
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+            .delete-btn:hover {
+                background: #c83e3e;
+            }
+
+        .cancel-btn {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            background: white;
+            color: #657187;
+            border: 1px solid #e1e6ef;
+            padding: 13px;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        @@media(max-width: 500px) {
+            .delete-card {
+                padding: 22px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="delete-card">
+
+            <div class="warning-icon">!</div>
+
+            <h1>حذف محصول</h1>
+
+            <p class="subtitle">
+                آیا از حذف این محصول اطمینان دارید؟
+            </p>
+
+            <div class="product-info">
+
+                <div class="info-row">
+                    <span class="info-label">شناسه محصول</span>
+                    <span class="info-value">@Model.Id</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">نام محصول</span>
+                    <span class="info-value">@Model.Name</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">برند</span>
+                    <span class="info-value">@Model.Brand</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">دسته‌بندی</span>
+                    <span class="info-value">@Model.Category</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">قیمت</span>
+                    <span class="info-value">@Model.Price.ToString("N0") تومان</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">موجودی</span>
+                    <span class="info-value">@Model.Stock</span>
+                </div>
+
+            </div>
+
+            <div class="warning-text">
+                توجه: با تأیید این عملیات، محصول از دیتابیس حذف می‌شود
+                و تصویر مربوط به آن نیز توسط کنترلر حذف خواهد شد.
+                این عملیات قابل بازگشت نیست.
+            </div>
+
+            <form asp-controller="Products"
+                  asp-action="Delete"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" name="id" value="@Model.Id" />
+
+                <div class="actions">
+
+                    <button type="submit" class="delete-btn">
+                        بله، حذف محصول
+                    </button>
+
+                    <a asp-controller="Products"
+                       asp-action="Index"
+                       class="cancel-btn">
+                        انصراف
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

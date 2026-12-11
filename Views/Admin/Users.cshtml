@@ -1,0 +1,10 @@
+@model IEnumerable<project.Models.AdminUserListItemViewModel>
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewBag.AdminPage = "users-list"; ViewData["Title"] = "مدیریت کاربران"; }
+<div class="card">
+    @if (TempData["AdminMessage"] != null) { <div class="alert alert-success">@TempData["AdminMessage"]</div> }
+    <div class="section-head"><div><h2>کاربران ثبت‌نام‌شده</h2><p>مدیریت حساب‌های کاربری فروشگاه نوا</p></div><a class="btn btn-primary" asp-controller="Admin" asp-action="CreateUser"><i class="fas fa-user-plus"></i> افزودن کاربر</a></div>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>ردیف</th><th>نام</th><th>شماره موبایل</th><th>ایمیل</th><th>نام کاربری</th><th>نقش</th></tr></thead><tbody>
+    @if (Model != null && Model.Any()) { var index = 1; foreach (var item in Model) { <tr><td>@index</td><td>@(string.IsNullOrWhiteSpace(item.User.FullName) ? "بدون نام" : item.User.FullName)</td><td>@(item.User.PhoneNumber ?? "-")</td><td>@(item.User.Email ?? "-")</td><td>@(item.User.UserName ?? "-")</td><td>@(item.Roles != null && item.Roles.Any() ? string.Join("، ", item.Roles) : "بدون نقش")</td></tr> index++; } }
+    else { <tr><td colspan="6" class="text-center">هنوز کاربری ثبت نشده است.</td></tr> }
+    </tbody></table></div>
+</div>

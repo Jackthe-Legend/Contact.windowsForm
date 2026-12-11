@@ -1,0 +1,4 @@
+@model project.Models.AdminRevenueViewModel
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewBag.AdminPage = "finance-revenue"; ViewData["Title"] = "گزارش درآمد"; }
+<div class="card"><h2>درآمد سفارش‌های تحویل‌شده</h2><h1>@Model.Revenue.ToString("N0") تومان</h1><p>این عدد فقط سفارش‌هایی را شامل می‌شود که وضعیت آن‌ها «Delivered» است؛ درگاه پرداخت آنلاین در نسخه فعلی ثبت نمی‌شود.</p><a asp-controller="Admin" asp-action="Invoices">مشاهده صورتحساب‌ها</a></div>
+<div class="card"><h2>سفارش‌های تحویل‌شده</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>سفارش</th><th>مشتری</th><th>مبلغ</th><th>تاریخ</th></tr></thead><tbody>@if (Model.Orders != null && Model.Orders.Any()) { foreach (var order in Model.Orders) { <tr><td>#@order.Id</td><td>@order.FullName</td><td>@order.TotalPrice.ToString("N0")</td><td>@order.CreatedAt.ToString("yyyy/MM/dd")</td></tr> } } else { <tr><td colspan="4">سفارش تحویل‌شده‌ای وجود ندارد.</td></tr> }</tbody></table></div></div>

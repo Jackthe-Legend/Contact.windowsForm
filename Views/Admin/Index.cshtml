@@ -1,0 +1,30 @@
+@model project.Models.AdminDashboardViewModel
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewBag.AdminPage = "dashboard"; ViewData["Title"] = "داشبورد مدیریت"; }
+
+<section class="grid grid-4 mb-2" aria-label="آمار فروشگاه">
+    <article class="card lift"><div class="stat"><div><span class="stat-label">کاربران ثبت‌نام‌شده</span><p class="stat-value" data-persian-number>@Model.UserCount</p></div><span class="stat-icon"><i class="fas fa-users"></i></span></div></article>
+    <article class="card lift"><div class="stat"><div><span class="stat-label">کل محصولات</span><p class="stat-value" data-persian-number>@Model.ProductCount</p></div><span class="stat-icon"><i class="fas fa-box"></i></span></div></article>
+    <article class="card lift"><div class="stat"><div><span class="stat-label">سفارش‌های در انتظار</span><p class="stat-value" data-persian-number>@Model.PendingOrderCount</p></div><span class="stat-icon"><i class="fas fa-shopping-cart"></i></span></div></article>
+    <article class="card lift"><div class="stat"><div><span class="stat-label">محصولات کم‌موجود</span><p class="stat-value" data-persian-number>@Model.LowStockCount</p></div><span class="stat-icon"><i class="fas fa-exclamation-triangle"></i></span></div></article>
+</section>
+<section class="grid grid-2 mb-2">
+    <article class="card">
+        <div class="section-head"><div><h2>آخرین سفارش‌ها</h2><p>اطلاعات واقعی ثبت‌شده در فروشگاه</p></div><a class="btn btn-secondary btn-sm" href="/Orders/Index">همه سفارش‌ها</a></div>
+        <div class="table-wrap"><table class="data-table responsive"><thead><tr><th>شماره</th><th>مشتری</th><th>مبلغ</th><th>وضعیت</th><th></th></tr></thead><tbody>
+        @if (Model.RecentOrders.Count == 0) { <tr><td colspan="5">هنوز سفارشی ثبت نشده است.</td></tr> }
+        @foreach (var order in Model.RecentOrders) { <tr><td>#@order.Id</td><td>@order.FullName</td><td>@order.TotalPrice.ToString("N0") تومان</td><td>@order.Status</td><td><a href="/Orders/Details/@order.Id">جزئیات</a></td></tr> }
+        </tbody></table></div>
+    </article>
+    <article class="card">
+        <div class="section-head"><div><h2>هشدار موجودی</h2><p>محصولاتی که موجودی‌شان به حد هشدار رسیده</p></div><a class="btn btn-secondary btn-sm" href="/Products/Index">محصولات</a></div>
+        <div class="list">
+        @if (Model.LowStockProducts.Count == 0) { <p>در حال حاضر محصول کم‌موجودی وجود ندارد.</p> }
+        @foreach (var product in Model.LowStockProducts) { <div class="list-item"><span class="list-icon"><i class="fas fa-box-open"></i></span><div class="list-copy"><strong>@product.Name</strong><small>موجودی فعلی: @product.Stock | حد هشدار: @product.LowStock</small></div><a href="/Products/Edit/@product.Id">ویرایش</a></div> }
+        </div>
+    </article>
+</section>
+<section class="grid grid-3">
+    <a class="card lift" href="/Admin/Users"><div class="stat"><div><strong>مدیریت کاربران</strong><p class="stat-label">مشاهده حساب‌ها</p></div><span class="stat-icon"><i class="fas fa-users"></i></span></div></a>
+    <a class="card lift" href="/Products/Index"><div class="stat"><div><strong>مدیریت محصولات</strong><p class="stat-label">افزودن، ویرایش و حذف</p></div><span class="stat-icon"><i class="fas fa-box"></i></span></div></a>
+    <a class="card lift" href="/Admin/OrderReports"><div class="stat"><div><strong>گزارش سفارش‌ها</strong><p class="stat-label">آمار وضعیت سفارش‌ها</p></div><span class="stat-icon"><i class="fas fa-chart-line"></i></span></div></a>
+</section>
